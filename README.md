@@ -1,12 +1,57 @@
-# React + Vite
+# Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Product design portfolio. Case studies live as Markdown in `content/cases/` and are rendered on the site.
 
-Currently, two official plugins are available:
+## Commands
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```bash
+npm install
+npm run dev
+npm run build
+```
 
-## Expanding the ESLint configuration
+## Design tokens
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Edit primitives in `src/styles/primitives/`:
+
+| File | Controls |
+| --- | --- |
+| `colors.css` | Grays, accent, black/white |
+| `spacing.css` | Spacing scale + page gutters |
+| `typography.css` | Inter + type scale |
+| `radii.css` | Border radius |
+| `layout.css` | Content / page max widths |
+
+They are mapped into Tailwind via `@theme` in `src/index.css`. Use classes like `text-gray-900`, `bg-accent-50`, `px-page`, `max-w-case`.
+
+## Add a case
+
+1. Create `content/cases/your-case.md`
+2. Put images/videos in `public/cases/...`
+3. The home page picks it up automatically
+
+### Frontmatter
+
+```yaml
+---
+title: Case title
+summary: One-line description
+cover: /cases/your-case/cover.jpg
+date: 2025
+role: Product designer
+order: 1
+---
+```
+
+### Markdown features
+
+| Element | Syntax |
+| --- | --- |
+| Headings | `#` `##` `###` `####` |
+| Lists | `- item` or `1. item` |
+| Quote | `> Quoted text` |
+| Hint | `> [!HINT]` then `> hint body` (also `[!TIP]` / `[!NOTE]`) |
+| Photo | `![Caption](/path/to/image.jpg)` |
+| Video (muted) | `![Caption](/path/to/video.mp4)` |
+
+Videos use the image syntax with `.mp4`, `.webm`, `.ogg`, or `.mov`. They render muted, autoplay, looping, with controls.

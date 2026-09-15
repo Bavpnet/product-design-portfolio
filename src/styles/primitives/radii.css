@@ -1,0 +1,10 @@
+/* Radius & border primitives */
+:root {
+  --p-radius-none: 0;
+  --p-radius-sm: 0.25rem;
+  --p-radius-md: 0.5rem;
+  --p-radius-lg: 0.75rem;
+  --p-radius-full: 9999px;
+
+  --p-border-width: 1px;
+}

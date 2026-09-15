@@ -1,0 +1,6 @@
+/* Layout primitives */
+:root {
+  --p-width-content: 42rem;
+  --p-width-case: 47.5rem;
+  --p-width-page: 70rem;
+}

@@ -1,18 +1,16 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import HomePage from './pages/HomePage';
-import ProjectPage from './pages/ProjectPage';
-import ScrollToTop from './components/ScrollToTop'; // Import the new ScrollToTop component
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import HomePage from './pages/HomePage'
+import CasePage from './pages/CasePage'
+import ScrollToTop from './components/ScrollToTop'
 
-function App() {
+export default function App() {
   return (
-    <Router>
-      <ScrollToTop /> {/* Add ScrollToTop component here */}
+    <BrowserRouter>
+      <ScrollToTop />
       <Routes>
         <Route path="/" element={<HomePage />} />
-        <Route path="/projects/:projectId" element={<ProjectPage />} />
+        <Route path="/cases/:slug" element={<CasePage />} />
       </Routes>
-    </Router>
+    </BrowserRouter>
   )
 }
-
-export default App

@@ -1,145 +1,62 @@
-html, body, #root {
-  height: 100%;
+@import 'tailwindcss';
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+@import './styles/primitives/index.css';
+
+/*
+  Tailwind theme ← primitives.
+  Edit values in src/styles/primitives/*.css
+*/
+@theme {
+  --font-sans: var(--p-font-sans);
+
+  --color-black: var(--p-black);
+  --color-white: var(--p-white);
+
+  --color-gray-50: var(--p-gray-50);
+  --color-gray-100: var(--p-gray-100);
+  --color-gray-200: var(--p-gray-200);
+  --color-gray-300: var(--p-gray-300);
+  --color-gray-400: var(--p-gray-400);
+  --color-gray-500: var(--p-gray-500);
+  --color-gray-600: var(--p-gray-600);
+  --color-gray-700: var(--p-gray-700);
+  --color-gray-800: var(--p-gray-800);
+  --color-gray-900: var(--p-gray-900);
+  --color-gray-950: var(--p-gray-950);
+
+  --color-accent-50: var(--p-accent-50);
+  --color-accent-100: var(--p-accent-100);
+  --color-accent-200: var(--p-accent-200);
+  --color-accent-500: var(--p-accent-500);
+  --color-accent-600: var(--p-accent-600);
+  --color-accent-700: var(--p-accent-700);
+
+  --spacing-page: var(--p-page-gutter);
+  --spacing-page-sm: var(--p-page-gutter-sm);
+
+  --radius-sm: var(--p-radius-sm);
+  --radius-md: var(--p-radius-md);
+  --radius-lg: var(--p-radius-lg);
+
+  --max-width-content: var(--p-width-content);
+  --max-width-case: var(--p-width-case);
+  --max-width-page: var(--p-width-page);
 }
 
-:root {
-  font-family: Inter, sans-serif;
-  line-height: 1.4;
-  font-weight: 500;
-
-  /* Color Variables */
-  --text-color-primary: #333;
-  --text-color-secondary: #737373;
-  --text-color-light: #737373;
-  --text-color-accent: #0061e1;
-  --border-color-light: #ccc;
-  --background-color-white: #FFFFFF;
-
-  color-scheme: light dark;
-  background-color: var(--background-color-white);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-a {
-  color: var(--text-color-light);
-  font-size: 1.12rem;
-  font-weight: 500;
-  line-height: 1.3rem;
-  letter-spacing: -0.05rem;
-  text-decoration: inherit; 
-}
-
-a:hover {
-  color: var(--text-color-accent);
-}
-
-li {
-  font-size: 1.12rem;
-  font-weight: 500;
-  line-height: 130%;
-  letter-spacing: -0.05rem;
-}
-
-body {
-  margin: 0;
-  padding: 0;
-  display: flex;
-  min-width: 320px;
-}
-
-main {
-  flex-grow: 1;
-  margin: 20px;
-  display: flex;
-  flex-direction: column;
-}
-
-h1 {
-  font-size: 2.25rem;
-  font-weight: 500;
-  line-height: 2.25rem; /* 2.25rem */
-  letter-spacing: -0.0675rem;
-}
-
-h2 {
-  color: var(--text-color-secondary);
-  font-size: 1.12rem;
-  font-weight: 500;
-  line-height: 130%rem;
-  letter-spacing: -0.05rem;
-  display: block;        
-}
-
-h3 {
-  font-size: 1.5rem;
-  font-weight: 500;
-  line-height: 1.95rem;
-  letter-spacing: -0.075rem;
-}
-
-h4 {
-  font-weight: 500;
-  font-size: 1.12rem;
-  line-height: 1.3rem;
-  letter-spacing: -0.05rem;
-}
-
-
-
-p {
-  font-size: 1.12rem;
-  font-weight: 500;
-  line-height: 130%;
-  letter-spacing: -0.05rem;
-}
-
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-
-button:hover {
-  border-color: var(--text-color-accent);
-}
-
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
-}
-
-@media (max-width: 960px) {
-  main {
-    margin: 20px;
+@layer base {
+  html {
+    @apply font-sans text-gray-900 bg-white antialiased;
   }
-  .hero-section .content, 
-  .experience-section .experience-content,
-  .education-section .education-content {
-    width: 100%;
-    max-width: none; /* Override any fixed max-width */
+
+  body {
+    @apply m-0 min-h-screen;
   }
-  .experience-section, .education-section {
-    grid-template-columns: 1fr; /* Single column layout for smaller screens */
-  }
-  .experience-sidebar, .education-sidebar {
-    display: none; /* Hide sidebar on smaller screens */
-  }
-  .experience-content, .education-content {
-    grid-column: 1 / -1; /* Make content span full width */
+
+  img,
+  video {
+    @apply max-w-full h-auto;
   }
 }

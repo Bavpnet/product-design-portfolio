@@ -1,0 +1,24 @@
+/* Color primitives — edit these values to restyle the site */
+:root {
+  --p-black: #000000;
+  --p-white: #ffffff;
+
+  --p-gray-50: #fafafa;
+  --p-gray-100: #f5f5f5;
+  --p-gray-200: #e5e5e5;
+  --p-gray-300: #d4d4d4;
+  --p-gray-400: #a3a3a3;
+  --p-gray-500: #737373;
+  --p-gray-600: #525252;
+  --p-gray-700: #404040;
+  --p-gray-800: #262626;
+  --p-gray-900: #171717;
+  --p-gray-950: #0a0a0a;
+
+  --p-accent-50: #f0fdfa;
+  --p-accent-100: #ccfbf1;
+  --p-accent-200: #99f6e4;
+  --p-accent-500: #14b8a6;
+  --p-accent-600: #0d9488;
+  --p-accent-700: #0f766e;
+}
