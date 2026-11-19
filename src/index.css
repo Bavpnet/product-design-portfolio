@@ -7,14 +7,16 @@
 
 /*
   Tailwind theme ← primitives.
-  Edit values in src/styles/primitives/*.css
+  Edit values in src/styles/primitives/*.css — not here.
+  This file only maps primitive vars to Tailwind utility names.
 */
 @theme {
+  /* Font */
   --font-sans: var(--p-font-sans);
 
+  /* Colors → text-*, bg-*, border-*, etc. */
   --color-black: var(--p-black);
   --color-white: var(--p-white);
-
   --color-gray-50: var(--p-gray-50);
   --color-gray-100: var(--p-gray-100);
   --color-gray-200: var(--p-gray-200);
@@ -26,7 +28,6 @@
   --color-gray-800: var(--p-gray-800);
   --color-gray-900: var(--p-gray-900);
   --color-gray-950: var(--p-gray-950);
-
   --color-accent-50: var(--p-accent-50);
   --color-accent-100: var(--p-accent-100);
   --color-accent-200: var(--p-accent-200);
@@ -34,16 +35,127 @@
   --color-accent-600: var(--p-accent-600);
   --color-accent-700: var(--p-accent-700);
 
+  /* Spacing → p-*, m-*, gap-*, px-page, etc. */
+  --spacing-0: var(--p-space-0);
+  --spacing-px: var(--p-space-px);
+  --spacing-0_5: var(--p-space-0_5);
+  --spacing-1: var(--p-space-1);
+  --spacing-1_5: var(--p-space-1_5);
+  --spacing-2: var(--p-space-2);
+  --spacing-2_5: var(--p-space-2_5);
+  --spacing-3: var(--p-space-3);
+  --spacing-3_5: var(--p-space-3_5);
+  --spacing-4: var(--p-space-4);
+  --spacing-5: var(--p-space-5);
+  --spacing-6: var(--p-space-6);
+  --spacing-7: var(--p-space-7);
+  --spacing-8: var(--p-space-8);
+  --spacing-9: var(--p-space-9);
+  --spacing-10: var(--p-space-10);
+  --spacing-11: var(--p-space-11);
+  --spacing-12: var(--p-space-12);
+  --spacing-14: var(--p-space-14);
+  --spacing-16: var(--p-space-16);
+  --spacing-20: var(--p-space-20);
+  --spacing-24: var(--p-space-24);
   --spacing-page: var(--p-page-gutter);
   --spacing-page-sm: var(--p-page-gutter-sm);
 
+  /* Font weight → font-* (for one-off overrides) */
+  --font-weight-semibold: var(--p-weight-semibold);
+  --font-weight-bold: var(--p-weight-bold);
+
+  /* Text styles → text-display, text-h1, text-lead, … */
+  --text-display: var(--p-style-display-size);
+  --text-display--line-height: var(--p-style-display-leading);
+  --text-display--letter-spacing: var(--p-style-display-tracking);
+  --text-display--font-weight: var(--p-style-display-weight);
+
+  --text-title: var(--p-style-title-size);
+  --text-title--line-height: var(--p-style-title-leading);
+  --text-title--letter-spacing: var(--p-style-title-tracking);
+  --text-title--font-weight: var(--p-style-title-weight);
+
+  --text-h1: var(--p-style-h1-size);
+  --text-h1--line-height: var(--p-style-h1-leading);
+  --text-h1--letter-spacing: var(--p-style-h1-tracking);
+  --text-h1--font-weight: var(--p-style-h1-weight);
+
+  --text-h2: var(--p-style-h2-size);
+  --text-h2--line-height: var(--p-style-h2-leading);
+  --text-h2--letter-spacing: var(--p-style-h2-tracking);
+  --text-h2--font-weight: var(--p-style-h2-weight);
+
+  --text-h3: var(--p-style-h3-size);
+  --text-h3--line-height: var(--p-style-h3-leading);
+  --text-h3--letter-spacing: var(--p-style-h3-tracking);
+  --text-h3--font-weight: var(--p-style-h3-weight);
+
+  --text-h4: var(--p-style-h4-size);
+  --text-h4--line-height: var(--p-style-h4-leading);
+  --text-h4--letter-spacing: var(--p-style-h4-tracking);
+  --text-h4--font-weight: var(--p-style-h4-weight);
+
+  --text-lead: var(--p-style-lead-size);
+  --text-lead--line-height: var(--p-style-lead-leading);
+  --text-lead--letter-spacing: var(--p-style-lead-tracking);
+  --text-lead--font-weight: var(--p-style-lead-weight);
+
+  --text-body: var(--p-style-body-size);
+  --text-body--line-height: var(--p-style-body-leading);
+  --text-body--letter-spacing: var(--p-style-body-tracking);
+  --text-body--font-weight: var(--p-style-body-weight);
+
+  --text-body-relaxed: var(--p-style-body-relaxed-size);
+  --text-body-relaxed--line-height: var(--p-style-body-relaxed-leading);
+  --text-body-relaxed--letter-spacing: var(--p-style-body-relaxed-tracking);
+  --text-body-relaxed--font-weight: var(--p-style-body-relaxed-weight);
+
+  --text-caption: var(--p-style-caption-size);
+  --text-caption--line-height: var(--p-style-caption-leading);
+  --text-caption--letter-spacing: var(--p-style-caption-tracking);
+  --text-caption--font-weight: var(--p-style-caption-weight);
+
+  --text-overline: var(--p-style-overline-size);
+  --text-overline--line-height: var(--p-style-overline-leading);
+  --text-overline--letter-spacing: var(--p-style-overline-tracking);
+  --text-overline--font-weight: var(--p-style-overline-weight);
+
+  --text-label: var(--p-style-label-size);
+  --text-label--line-height: var(--p-style-label-leading);
+  --text-label--letter-spacing: var(--p-style-label-tracking);
+  --text-label--font-weight: var(--p-style-label-weight);
+
+  --text-quote: var(--p-style-quote-size);
+  --text-quote--line-height: var(--p-style-quote-leading);
+  --text-quote--letter-spacing: var(--p-style-quote-tracking);
+  --text-quote--font-weight: var(--p-style-quote-weight);
+
+  /* Border radius → rounded-* */
   --radius-sm: var(--p-radius-sm);
   --radius-md: var(--p-radius-md);
   --radius-lg: var(--p-radius-lg);
 
+  /* Max width → max-w-* */
+  --max-width-xs: var(--p-max-w-xs);
+  --max-width-sm: var(--p-max-w-sm);
+  --max-width-md: var(--p-max-w-md);
+  --max-width-lg: var(--p-max-w-lg);
+  --max-width-xl: var(--p-max-w-xl);
+  --max-width-2xl: var(--p-max-w-2xl);
+  --max-width-3xl: var(--p-max-w-3xl);
+  --max-width-4xl: var(--p-max-w-4xl);
+  --max-width-5xl: var(--p-max-w-5xl);
+  --max-width-6xl: var(--p-max-w-6xl);
+  --max-width-7xl: var(--p-max-w-7xl);
+  --max-width-full: var(--p-max-w-full);
+  --max-width-none: var(--p-max-w-none);
+
+  /* Semantic max widths */
   --max-width-content: var(--p-width-content);
   --max-width-case: var(--p-width-case);
   --max-width-page: var(--p-width-page);
+  --max-width-summary: var(--p-width-summary);
 }
 
 @layer base {

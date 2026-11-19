@@ -1,17 +1,10 @@
-/* Typography primitives — Inter */
+/* Typography primitives — Inter
+   Edit text styles below; use as text-display, text-h1, text-lead, …
+   Each style: size · line-height · letter-spacing · weight
+*/
+
 :root {
   --p-font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
-
-  --p-text-xs: 0.75rem;
-  --p-text-sm: 0.875rem;
-  --p-text-base: 1rem;
-  --p-text-lg: 1.125rem;
-  --p-text-xl: 1.25rem;
-  --p-text-2xl: 1.5rem;
-  --p-text-3xl: 1.875rem;
-  --p-text-4xl: 2.25rem;
-  --p-text-5xl: 3rem;
-  --p-text-6xl: 3.75rem;
 
   --p-leading-tight: 1.15;
   --p-leading-snug: 1.35;
@@ -24,7 +17,84 @@
   --p-tracking-wider: 0.12em;
 
   --p-weight-normal: 400;
-  --p-weight-medium: 500;
   --p-weight-semibold: 600;
   --p-weight-bold: 700;
+
+  /* display — home hero name */
+  --p-style-display-size: clamp(2.25rem, 5vw, 3rem);
+  --p-style-display-leading: var(--p-leading-tight);
+  --p-style-display-tracking: var(--p-tracking-tight);
+  --p-style-display-weight: var(--p-weight-bold);
+
+  /* title — case page <h1> */
+  --p-style-title-size: clamp(1.875rem, 4vw, 2.25rem);
+  --p-style-title-leading: var(--p-leading-tight);
+  --p-style-title-tracking: var(--p-tracking-tight);
+  --p-style-title-weight: var(--p-weight-bold);
+
+  /* h1 — markdown # */
+  --p-style-h1-size: 1.875rem;
+  --p-style-h1-leading: var(--p-leading-tight);
+  --p-style-h1-tracking: var(--p-tracking-tight);
+  --p-style-h1-weight: var(--p-weight-bold);
+
+  /* h2 — case cards, markdown ## */
+  --p-style-h2-size: clamp(1.25rem, 3vw, 1.5rem);
+  --p-style-h2-leading: var(--p-leading-tight);
+  --p-style-h2-tracking: var(--p-tracking-tight);
+  --p-style-h2-weight: var(--p-weight-semibold);
+
+  /* h3 — markdown ### */
+  --p-style-h3-size: 1.25rem;
+  --p-style-h3-leading: var(--p-leading-snug);
+  --p-style-h3-tracking: var(--p-tracking-normal);
+  --p-style-h3-weight: var(--p-weight-semibold);
+
+  /* h4 — markdown #### */
+  --p-style-h4-size: 1rem;
+  --p-style-h4-leading: var(--p-leading-normal);
+  --p-style-h4-tracking: var(--p-tracking-normal);
+  --p-style-h4-weight: var(--p-weight-semibold);
+
+  /* lead — intro / summary */
+  --p-style-lead-size: 1.125rem;
+  --p-style-lead-leading: var(--p-leading-normal);
+  --p-style-lead-tracking: var(--p-tracking-normal);
+  --p-style-lead-weight: var(--p-weight-normal);
+
+  /* body — short descriptions */
+  --p-style-body-size: 1rem;
+  --p-style-body-leading: var(--p-leading-normal);
+  --p-style-body-tracking: var(--p-tracking-normal);
+  --p-style-body-weight: var(--p-weight-normal);
+
+  /* body-relaxed — markdown paragraphs & lists */
+  --p-style-body-relaxed-size: 1rem;
+  --p-style-body-relaxed-leading: var(--p-leading-relaxed);
+  --p-style-body-relaxed-tracking: var(--p-tracking-normal);
+  --p-style-body-relaxed-weight: var(--p-weight-normal);
+
+  /* caption — image / video captions */
+  --p-style-caption-size: 0.875rem;
+  --p-style-caption-leading: var(--p-leading-snug);
+  --p-style-caption-tracking: var(--p-tracking-normal);
+  --p-style-caption-weight: var(--p-weight-normal);
+
+  /* overline — meta labels, case index */
+  --p-style-overline-size: 0.75rem;
+  --p-style-overline-leading: var(--p-leading-normal);
+  --p-style-overline-tracking: var(--p-tracking-wider);
+  --p-style-overline-weight: var(--p-weight-semibold);
+
+  /* label — links, CTAs, nav */
+  --p-style-label-size: 0.875rem;
+  --p-style-label-leading: var(--p-leading-normal);
+  --p-style-label-tracking: var(--p-tracking-wide);
+  --p-style-label-weight: var(--p-weight-semibold);
+
+  /* quote — blockquotes */
+  --p-style-quote-size: 1.25rem;
+  --p-style-quote-leading: var(--p-leading-snug);
+  --p-style-quote-tracking: var(--p-tracking-normal);
+  --p-style-quote-weight: var(--p-weight-normal);
 }

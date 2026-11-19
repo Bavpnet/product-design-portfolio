@@ -12,17 +12,19 @@ npm run build
 
 ## Design tokens
 
-Edit primitives in `src/styles/primitives/`:
+All Tailwind utilities are driven by primitives in `src/styles/primitives/`:
 
-| File | Controls |
-| --- | --- |
-| `colors.css` | Grays, accent, black/white |
-| `spacing.css` | Spacing scale + page gutters |
-| `typography.css` | Inter + type scale |
-| `radii.css` | Border radius |
-| `layout.css` | Content / page max widths |
+| File | Controls | Example classes |
+| --- | --- | --- |
+| `colors.css` | Grays, accent, black/white | `text-gray-900`, `bg-accent-50` |
+| `spacing.css` | Spacing scale + page gutters | `p-4`, `gap-6`, `px-page` |
+| `typography.css` | Text styles (`text-h1`, `text-lead`, …) | `text-h2`, `text-body-relaxed` |
+| `radii.css` | Border radius | `rounded-md` |
+| `layout.css` | Max widths + semantic widths | `max-w-md`, `max-w-page`, `max-w-summary` |
 
-They are mapped into Tailwind via `@theme` in `src/index.css`. Use classes like `text-gray-900`, `bg-accent-50`, `px-page`, `max-w-case`.
+**Example:** `max-w-md` → edit `--p-max-w-md` in `layout.css` (default `28rem`).
+
+Primitives are mapped to Tailwind in `src/index.css` via `@theme`. Change a primitive → all related utilities update.
 
 ## Add a case
 

@@ -22,26 +22,26 @@ export default function CasePage() {
       <nav className="mb-10 flex items-baseline justify-between gap-4">
         <Link
           to="/"
-          className="text-sm font-medium text-accent-700 no-underline hover:underline"
+          className="text-label text-accent-700 no-underline hover:underline"
         >
           ← All cases
         </Link>
-        <span className="font-sans text-sm font-semibold tracking-tight text-gray-500 max-md:hidden">
+        <span className="text-label text-gray-500 max-md:hidden">
           Alexandra Chupkova
         </span>
       </nav>
 
       <header className="mb-7 grid gap-3">
         {item.date || item.role ? (
-          <p className="text-xs font-semibold uppercase tracking-wider text-gray-500">
+          <p className="text-overline uppercase text-gray-500">
             {[item.date, item.role].filter(Boolean).join(' · ')}
           </p>
         ) : null}
-        <h1 className="text-balance text-4xl font-bold tracking-tight text-gray-900 max-md:text-3xl">
+        <h1 className="text-balance text-title text-gray-900">
           {item.title}
         </h1>
         {item.summary ? (
-          <p className="max-w-xl text-lg leading-normal text-gray-600">
+          <p className="max-w-xl text-lead text-gray-600">
             {item.summary}
           </p>
         ) : null}

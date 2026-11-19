@@ -1,6 +1,23 @@
-/* Layout primitives */
+/* Layout & max-width primitives — powers max-w-* utilities */
 :root {
+  /* Semantic page widths */
   --p-width-content: 42rem;
   --p-width-case: 47.5rem;
   --p-width-page: 70rem;
+  --p-width-summary: 34ch;
+
+  /* max-w-xs … max-w-7xl scale (Tailwind names) */
+  --p-max-w-xs: 20rem;
+  --p-max-w-sm: 24rem;
+  --p-max-w-md: 28rem;
+  --p-max-w-lg: 32rem;
+  --p-max-w-xl: 36rem;
+  --p-max-w-2xl: 42rem;
+  --p-max-w-3xl: 48rem;
+  --p-max-w-4xl: 56rem;
+  --p-max-w-5xl: 64rem;
+  --p-max-w-6xl: 72rem;
+  --p-max-w-7xl: 80rem;
+  --p-max-w-full: 100%;
+  --p-max-w-none: none;
 }
