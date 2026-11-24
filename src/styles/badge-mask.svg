@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="82 10 922 1429" preserveAspectRatio="none">
+  <!-- Outline of the holder and its open lanyard slot, in source-image pixels. -->
+  <path fill="white" fill-rule="evenodd" d="
+    M 143 10 H 945 C 982 10 1003 35 1003 73 V 1380
+    C 1003 1418 982 1438 945 1438 H 144 C 104 1438 82 1419 82 1378
+    V 74 C 82 36 104 10 143 10 Z
+    M 465 83 H 619 A 21 21 0 0 1 619 125 H 465 A 21 21 0 0 1 465 83 Z"/>
+</svg>

@@ -1,57 +1,35 @@
 ---
+slug: saga-bi
+project: SAGA BI
 title: Проектирование модуля преобразования данных в SAGA BI
-description: Корпоративная BI-платформа для подготовки данных и создания дашбордов. Основная аудитория: сотрудники, которые работают с отчётностью, но не обязательно имеют технический или аналитический бэкграунд.
-summary: Создала интерфейс модуля преобразования данных: типовые преобразования выгрузок из 1С стали доступны внутри SAGA BI, а сохранённые шаги повторно применяются после обновления источника.
-cover: /cases/checkout/cover.svg
+description: Корпоративная BI-платформа для подготовки данных и создания дашбордов.
+summary: Типовые преобразования выгрузок из 1С теперь доступны внутри SAGA BI. Сохранённые шаги повторно применяются после обновления источника.
+cover: /assets/case-saga-bi.jpg
+illustration: true
 date: 2026
-role: Product designer
+role: Продуктовый дизайнер
+platform: Веб
+metrics: Интеграция с 1С | Повторное применение шагов
+nda: true
 order: 1
 ---
 
-# The problem
+## Контекст
 
-Users abandoned checkout between shipping and payment. Support tickets pointed to unclear progress and surprise fees.
+SAGA BI помогает сотрудникам готовить данные и собирать дашборды. Среди пользователей есть люди, которые работают с отчётностью без технической или аналитической подготовки.
 
-## Research signals
+## Проблема
 
-1. Heatmaps showed rage taps on the fee summary.
-2. Interviewees asked “am I almost done?” mid-flow.
-3. Mobile completion lagged desktop by 18%.
+Для отчёта выгрузку из 1С нужно привести к подходящему виду. Когда источник обновляется, те же преобразования нужны снова.
 
-### Constraints
+## Моя роль
 
-- Keep existing payment providers
-- Ship within one quarter
-- No visual redesign of the brand system
+Спроектировала интерфейс модуля преобразования данных внутри SAGA BI.
 
-#### Non-goals
+## Процесс
 
-Rebuilding the entire cart experience was out of scope.
+Разделила сценарий на две части. При первой настройке пользователь задаёт последовательность преобразований для выгрузки. При следующем обновлении источника система применяет уже сохранённые шаги.
 
-## Direction
+## Результат
 
-We collapsed five steps into three and moved fee disclosure earlier.
-
-> “I just want to know the total before I type my card.”
-
-> [!HINT]
-> Put irreversible actions after confirmation, never beside editable fields.
-
-### What changed
-
-- Sticky order summary on desktop
-- Progress label with remaining time estimate
-- Inline validation instead of end-of-form errors
-
-![Final checkout layout](/cases/checkout/cover.svg)
-
-## Prototype walkthrough
-
-Videos are muted by default. Use a `.mp4` or `.webm` path in the same image syntax:
-
-![Muted product walkthrough](/cases/checkout/demo.mp4)
-
-## Outcome
-
-- Checkout completion +12%
-- Fee-related support tickets −27%
+Сотрудники могут подготовить типовую выгрузку из 1С прямо в BI-платформе. Последовательность шагов сохраняется для дальнейших обновлений.

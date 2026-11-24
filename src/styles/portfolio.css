@@ -1,0 +1,133 @@
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('@fontsource/inter/files/inter-latin-500-normal.woff2') format('woff2');
+  unicode-range: U+0000-024F,U+2000-206F,U+2190-21FF;
+}
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('@fontsource/inter/files/inter-cyrillic-500-normal.woff2') format('woff2');
+  unicode-range: U+0400-052F,U+2116;
+}
+
+.portfolio-body {
+  --portfolio-label: #979797;
+  --portfolio-rule: #e6e6e6;
+  --portfolio-gap: 20px;
+  padding: 60px clamp(18px, 2vw, 48px) 146px;
+  background: white;
+  color: black;
+  font: 400 16px/19px Inter, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  letter-spacing: -.28px;
+}
+.portfolio-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 499fr) minmax(0, 1017fr);
+  gap: var(--portfolio-gap);
+}
+.portfolio-feed section, .profile-links { scroll-margin-top: 24px; }
+.portfolio-label, .profile-links {
+  color: var(--portfolio-label);
+  font: 500 16px/19px Inter, sans-serif;
+  letter-spacing: normal;
+}
+.portfolio-feed h2 { margin-bottom: var(--portfolio-gap); }
+.portfolio-title {
+  font: 500 24px/29px 'SF Pro Display', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  letter-spacing: -.42px;
+}
+.profile-rail { min-width: 0; }
+.profile-sticky {
+  position: sticky;
+  top: min(0px, calc(100svh - 670px));
+  display: grid;
+  grid-template-rows: 373px minmax(183px, auto) auto;
+  align-items: start;
+  max-width: 367px;
+}
+.profile-badge {
+  /* The dock follows the visible holder inside the transparent 210 × 280 export. */
+  position: relative;
+  width: 178.29px;
+  aspect-ratio: var(--badge-aspect-ratio);
+  margin: 13.93px 0 0 15.86px;
+}
+.profile-badge img { position: absolute; top: -.7%; left: -8.89%; width: 117.79%; max-width: none; }
+.profile-copy { display: grid; gap: 12px; }
+.profile-links { display: grid; justify-items: start; gap: 12px; }
+.profile-links a { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; min-height: 24px; }
+.profile-links a img, .portfolio-caption img { flex: none; }
+.profile-links a:hover, .profile-links a:focus-visible { color: #171717; }
+.profile-email { display: flex; align-items: center; gap: 4px; max-width: 100%; }
+.profile-email span { overflow-wrap: anywhere; }
+.profile-email button { display: grid; place-items: center; flex: none; width: 24px; height: 24px; opacity: 0; }
+.profile-email:hover button, .profile-email:focus-within button { opacity: 1; }
+
+.portfolio-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--portfolio-gap); padding-right: 1px; }
+.portfolio-card > a { display: block; border-radius: 20px 20px 0 0; }
+.portfolio-cover { display: grid; place-items: center; aspect-ratio: 498 / 355; border-radius: 20px; background: #f5f5f5; }
+.portfolio-card:nth-child(2) .portfolio-cover { border-radius: 18.5px; }
+.portfolio-caption { display: flex; align-items: start; justify-content: space-between; margin-top: 12px; }
+.portfolio-caption img { transition: transform .2s ease; }
+.portfolio-card a:is(:hover, :focus-visible) .portfolio-caption img { transform: translate(2px, -2px); }
+
+.portfolio-feed #experience { margin-top: 31px; }
+.employment { padding-bottom: 20px; border-bottom: 1px solid var(--portfolio-rule); }
+.employment + .employment { padding-top: 20px; }
+.employment summary { display: flex; justify-content: space-between; align-items: start; gap: 12px; cursor: pointer; list-style: none; }
+.employment summary::-webkit-details-marker { display: none; }
+.employment-copy { display: grid; gap: 12px; }
+.employment-period { font-weight: 500; white-space: pre-wrap; }
+.employment-toggle { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--portfolio-rule); border-radius: 50%; flex: none; }
+.employment-toggle img { transition: transform .2s ease; }
+.employment[open] .employment-toggle img { transform: rotate(45deg); }
+.employment-details { display: grid; justify-items: start; gap: 12px; margin-top: 20px; max-width: 66ch; }
+.employment-details a { text-decoration: underline; text-underline-offset: 3px; }
+
+.portfolio-feed #about { margin-top: 60px; }
+.about-columns { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--portfolio-gap); padding-right: 1px; }
+.about-photo { position: relative; }
+.about-photo img { position: absolute; top: -11px; left: 5%; width: min(82%, 196px); }
+.portfolio-end { margin-top: 56px; border: 0; border-top: 1px solid var(--portfolio-rule); }
+
+@media (min-width: 768px) and (max-width: 1199px) {
+  .profile-sticky { grid-template-rows: 330px minmax(175px, auto) auto; }
+  .about-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 32px; }
+  .about-photo { min-height: 122px; }
+  .experience-break { display: none; }
+}
+
+@media (max-width: 767px) {
+  .portfolio-body { padding: 32px 18px 64px; }
+  .portfolio-layout { display: flex; flex-direction: column; gap: 48px; }
+  .profile-sticky { position: relative; top: 0; max-width: none; grid-template: auto auto / auto minmax(0, 1fr); gap: 20px 16px; }
+  .profile-badge { width: clamp(70px, 18vw, 110px); margin: 2px 6px 0; }
+  .profile-copy { align-self: center; }
+  .profile-links { grid-column: 1 / -1; font-size: 14px; }
+  .portfolio-title { font-size: 21px; line-height: 25px; }
+  .portfolio-cards { row-gap: 28px; }
+  .portfolio-feed #experience, .portfolio-feed #about { margin-top: 48px; }
+  .experience-break { display: none; }
+  .about-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 24px; }
+  .about-photo { min-height: 116px; }
+  .about-photo img { max-height: 130px; object-fit: contain; }
+  .portfolio-end { margin-top: 40px; }
+}
+@media (max-width: 570px) {
+  .portfolio-cards { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 360px) {
+  .about-columns { grid-template-columns: minmax(0, 1fr); }
+  .about-photo img { left: 0; }
+}
+@media (hover: none) {
+  .profile-email button { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-cover { view-transition-name: none !important; }
+}

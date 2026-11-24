@@ -1,13 +1,26 @@
 <!doctype html>
-<html lang="en">
+<html lang="ru">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Alexandra Chupkova — Product Design</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#428ecc" />
+    <meta name="description" content="Александра Чупкова, продуктовый дизайнер. Проектирование BI-систем, HR-сервисов и внутренних корпоративных продуктов." />
+    <link rel="icon" type="image/svg+xml" href="/assets/logo-chupkova.svg" />
+    <title>Александра Чупкова · Продуктовый дизайнер</title>
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <script>
+      // Position the prerendered badge before the app takes over its motion.
+      if (location.pathname === '/' && (!location.hash || location.hash === '#home') &&
+          !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+          performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
+        const page = document.documentElement
+        const slot = document.querySelector('.badge-slot')?.getBoundingClientRect()
+        if (slot) page.style.setProperty('--badge-entry-y', (innerHeight / 2 - slot.top - slot.height / 2) + 'px')
+        page.setAttribute('data-badge-entry', '')
+      }
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
