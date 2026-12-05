@@ -1,6 +1,7 @@
 import { useCallback, useLayoutEffect, useRef, type PointerEvent } from 'react'
 import { animate, m, useMotionValue } from 'framer-motion'
 import { ru } from '../i18n'
+import { useBadgeMotion } from '../lib/useBadgeMotion'
 import { badgeEyeletY, constrain, measureRig, pointUnderGrip, pose, stepPendulum, type BadgeState, type Point, type Rig } from '../lib/badgePhysics'
 
 export function BadgeImage({ small = false }: { small?: boolean }) {
@@ -19,7 +20,10 @@ function finishEntryStaging() {
 }
 
 export default function Badge({ reduced, interactive }: { reduced: boolean; interactive: boolean }) {
+  const body = useRef<HTMLDivElement>(null)
   const handle = useRef<HTMLButtonElement>(null)
+  const sensor = useBadgeMotion(interactive, reduced)
+  const swingOrigin = useMotionValue('50% 0px')
   const rig = useRef<Rig | null>(null)
   const state = useRef<BadgeState>({ x: 0, y: 0, vx: 0, vy: 0 })
   const grip = useRef<Grip | null>(null)
@@ -58,10 +62,17 @@ export default function Badge({ reduced, interactive }: { reduced: boolean; inte
   }, [paint, stop])
 
   const measure = useCallback(() => {
-    const flight = handle.current?.closest<HTMLElement>('.badge-flight')
+    const flight = body.current?.closest<HTMLElement>('.badge-flight')
     const hero = flight?.closest('section')
-    if (flight && hero) rig.current = measureRig(flight, hero)
-  }, [])
+    if (!flight || !hero) return
+    const g = measureRig(flight, hero)
+    rig.current = g
+    swingOrigin.set('50% ' + (g.height / 2 - g.rest) + 'px')
+  }, [swingOrigin])
+
+  useLayoutEffect(() => {
+    if (sensor.canDrag) return reset
+  }, [sensor.canDrag, reset])
 
   const settle = useCallback(() => {
     if (reduced) { reset(); return }
@@ -81,9 +92,9 @@ export default function Badge({ reduced, interactive }: { reduced: boolean; inte
   }, [paint, reduced, reset])
 
   useLayoutEffect(() => {
-    const button = handle.current, hero = button?.closest('section')
-    if (!button || !hero) return
-    const image = button.querySelector('img')
+    const card = body.current, hero = card?.closest('section')
+    if (!card || !hero) return
+    const image = card.querySelector('img')
     const page = document.documentElement
     function interrupt() {
       finishEntryStaging()
@@ -134,7 +145,7 @@ export default function Badge({ reduced, interactive }: { reduced: boolean; inte
 
     const observer = new ResizeObserver(layout)
     observer.observe(hero)
-    observer.observe(button)
+    observer.observe(card)
     window.addEventListener('resize', interrupt)
     window.addEventListener('blur', interrupt)
     window.addEventListener('scroll', interrupt, { passive: true })
@@ -148,7 +159,7 @@ export default function Badge({ reduced, interactive }: { reduced: boolean; inte
   }, [interactive, measure, paint, reduced, reset, settle])
 
   function start(event: PointerEvent<HTMLButtonElement>) {
-    if (!interactive || !event.isPrimary || event.button !== 0 || grip.current) return
+    if (!sensor.canDrag || event.pointerType === 'touch' || !interactive || !event.isPrimary || event.button !== 0 || grip.current) return
     finishEntryStaging()
     stop()
     measure()
@@ -215,13 +226,19 @@ export default function Badge({ reduced, interactive }: { reduced: boolean; inte
     }
   }
 
-  return <m.div className="badge-body" style={{ x, y, rotate: roll }}>
-    <m.span className="ribbon" aria-hidden="true" style={{ x: '-50%', bottom: (1 - badgeEyeletY) * 100 + '%', rotate: strapAngle, height: strapLength }}><i /></m.span>
-    <button ref={handle} className="badge-pull" type="button" disabled={!interactive} aria-label={ru.pull}
-      onPointerDown={start} onPointerMove={move} onPointerUp={release}
-      onPointerCancel={release} onLostPointerCapture={release}
-      onClick={event => { if (event.detail === 0) keyboardPull() }}>
-      <BadgeImage /><span className="sheen" aria-hidden="true" />
-    </button>
-  </m.div>
+  const face = <><BadgeImage /><span className="sheen" aria-hidden="true" /></>
+  return <>
+    <m.div className="badge-swing" style={{ rotate: sensor.roll, transformOrigin: swingOrigin }}>
+      <m.div ref={body} className="badge-body" style={{ x, y, rotate: roll }}>
+        <m.span className="ribbon" aria-hidden="true" style={{ x: '-50%', bottom: (1 - badgeEyeletY) * 100 + '%', rotate: strapAngle, height: strapLength }}><i /></m.span>
+        {sensor.canDrag
+          ? <button ref={handle} className="badge-pull" type="button" disabled={!interactive} aria-label={ru.pull}
+              onPointerDown={start} onPointerMove={move} onPointerUp={release}
+              onPointerCancel={release} onLostPointerCapture={release}
+              onClick={event => { if (event.detail === 0) keyboardPull() }}>{face}</button>
+          : <m.div className="badge-pull" style={{ rotateX: sensor.pitch, originY: badgeEyeletY, transformPerspective: 650 }}>{face}</m.div>}
+      </m.div>
+    </m.div>
+    {sensor.needsPermission && <button className="badge-enable" type="button" onClick={sensor.enable}>{ru.enableTilt}</button>}
+  </>
 }

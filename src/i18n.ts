@@ -8,6 +8,7 @@ export const ru = {
   viewCases: 'Смотреть кейсы',
   copyEmail: 'Копировать почту',
   pull: 'Потянуть бейдж',
+  enableTilt: 'Включить наклон',
   home: 'На главную',
 }
 export type SectionId = keyof typeof ru.sections
