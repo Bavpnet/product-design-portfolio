@@ -68,15 +68,6 @@ export default function HomePage() {
             </div>
           </section>
           <Experience />
-          <section id="about" aria-labelledby="about-heading">
-            <h2 id="about-heading" className="portfolio-label">[ Обо мне ]</h2>
-            <div className="about-columns">
-              <p>Люблю исследовать мир и&nbsp;путешествовать. Стараюсь перенимать опыт других стран и качать насмотренность</p>
-              <div className="about-photo"><img src="/assets/about-travel.png" width="196" height="153" alt="Александра в путешествии" loading="lazy" /></div>
-              <p>Закончила Университет Иннополис и имею опыт в&nbsp;написании кода, что&nbsp;помогает легко общаться с&nbsp;разработкой и внедрять ИИ в&nbsp;процесс работы</p>
-              <p>Применяю продуктовый подход и навыки дизайна не&nbsp;только в работе, но и&nbsp;в&nbsp;жизни</p>
-            </div>
-          </section>
         </div>
       </div>
       <hr className="portfolio-end" />

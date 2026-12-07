@@ -89,16 +89,10 @@
 .employment-details { display: grid; justify-items: start; gap: 12px; margin-top: 20px; max-width: 66ch; }
 .employment-details a { text-decoration: underline; text-underline-offset: 3px; }
 
-.portfolio-feed #about { margin-top: 60px; }
-.about-columns { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--portfolio-gap); padding-right: 1px; }
-.about-photo { position: relative; }
-.about-photo img { position: absolute; top: -11px; left: 5%; width: min(82%, 196px); }
 .portfolio-end { margin-top: 56px; border: 0; border-top: 1px solid var(--portfolio-rule); }
 
 @media (min-width: 768px) and (max-width: 1199px) {
   .profile-sticky { grid-template-rows: 330px minmax(175px, auto) auto; }
-  .about-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 32px; }
-  .about-photo { min-height: 122px; }
   .experience-break { display: none; }
 }
 
@@ -111,19 +105,12 @@
   .profile-links { grid-column: 1 / -1; font-size: 14px; }
   .portfolio-title { font-size: 21px; line-height: 25px; }
   .portfolio-cards { row-gap: 28px; }
-  .portfolio-feed #experience, .portfolio-feed #about { margin-top: 48px; }
+  .portfolio-feed #experience { margin-top: 48px; }
   .experience-break { display: none; }
-  .about-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 24px; }
-  .about-photo { min-height: 116px; }
-  .about-photo img { max-height: 130px; object-fit: contain; }
   .portfolio-end { margin-top: 40px; }
 }
 @media (max-width: 570px) {
   .portfolio-cards { grid-template-columns: minmax(0, 1fr); }
-}
-@media (max-width: 360px) {
-  .about-columns { grid-template-columns: minmax(0, 1fr); }
-  .about-photo img { left: 0; }
 }
 @media (hover: none) {
   .profile-email button { opacity: 1; }

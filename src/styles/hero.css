@@ -48,9 +48,7 @@
 }
 .hero-contacts a { position: relative; display: flex; align-items: center; white-space: pre; }
 .hero-contacts img { margin-left: 6px; flex: none; }
-.hero-bio { position: absolute; left: 3.5625%; top: 30.55%; width: 234px; }
-.hero-bio a { position: relative; display: inline-block; }
-.hero-bio p { margin: 22px 0 0; pointer-events: auto; }
+.hero-bio { position: absolute; left: 3.5625%; top: 30.55%; width: 234px; pointer-events: auto; }
 .hero-availability { position: absolute; left: 33.9375%; top: 9.369%; font-weight: 510; white-space: nowrap; pointer-events: auto; }
 .hero-sections a { position: absolute; white-space: nowrap; }
 .hero-cases { left: 84.3125%; top: 38.289%; }
@@ -109,7 +107,6 @@
   .hero-contacts { top: 18px; right: 18px; gap: 4px; }
   .hero-contact-value { display: none; }
   .hero-bio { top: 62%; left: 20px; width: min(360px, calc(100% - 40px)); }
-  .hero-bio p { margin-top: 10px; }
   .badge-slot { left: 50%; top: 39%; }
   .hero-availability { top: 16%; left: 20px; }
   .hero-cases { top: 16%; left: auto; right: 20px; }

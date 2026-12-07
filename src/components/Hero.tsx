@@ -90,10 +90,7 @@ export default function Hero({ dock }: { dock: RefObject<HTMLDivElement | null> 
         </nav>
       </header>
       <span className="hero-availability" lang="en"><BracketChip label="Open to work" /></span>
-      <div className="hero-bio">
-        <a href="#about"><BracketChip label={ru.sections.about} /></a>
-        <p>{ru.bio}</p>
-      </div>
+      <p className="hero-bio">{ru.bio}</p>
       <nav className="hero-sections" aria-label="Разделы портфолио">
         <a className="hero-cases" href="#cases"><BracketChip label="Портфолио" /></a>
         <a className="hero-experience" href="#experience"><BracketChip label={ru.sections.experience} /></a>
